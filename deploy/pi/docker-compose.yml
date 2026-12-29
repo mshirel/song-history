@@ -46,9 +46,9 @@ services:
     # :latest silently swaps running app code with no digest record and no
     # rollback target. Pin to the sha- tag + digest CI publishes; Dependabot's
     # `docker` ecosystem entry (#502) bumps this on a reviewed PR.
-    # Tag sha-<commit> = main@e0c5baf = v1.9.6 (#659, clears 45 Dependabot
-    # alerts). Digest is the multi-arch manifest list from the v1.9.4 release
-    # build (run 40201069681); the 1.9.4 tag resolves to the same digest.
+    # Tag sha-<commit> = main@e0c5baf = v1.9.6 (#659, msgpack + filelock
+    # fixes). Digest is the multi-arch manifest list from the v1.9.6 release
+    # build (run 52547648821); the 1.9.6 tag resolves to the same digest.
     #
     # The sha- TAG is not immutable in practice: the release workflow (#583)
     # rebuilds the same commit for the version tags and re-pushes sha-<commit>
