@@ -198,7 +198,12 @@ jobs:
         # which fails the build once the date passes.  The old flag's stated
         # trigger — "re-evaluate at every Dependabot bump of requirements.lock"
         # — could never fire, so it aged unreviewed for two months.
-        run: uv run --frozen pip-audit --skip-editable
+        #
+        # Temporary: CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (pillow ImageMath
+        # INT32_MIN / -1 crash, medium).  No patched release exists yet, and the
+        # app never calls ImageMath (Pillow is used only to write favicon.ico).
+        # review-by=2027-01-12 -- drop this flag as soon as pillow ships a fix.
+        run: uv run --frozen pip-audit --skip-editable --ignore-vuln CVE-2026-137940  # review-by=2027-01-12
 
       # --- Static security analysis ----------------------------------------
       - name: Static security scan (bandit)
